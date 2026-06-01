@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOOKS - E-Commerce</title>
+    
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/all.css">
+    <link rel="stylesheet" href="css/all.min.css"> 
+    <link rel="stylesheet" href="fontawesome-free-7.2.0-web/css/all.min.css">
+    
+    <style>
+        :root {
+            --pink-soft: #fce4ec;
+            --pink-medium: #f06292;
+            --pink-dark: #ad1457;
+            --text-dark: #4a4a4a;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: var(--text-dark); background-color: #fff; }
+        
+        /* Navbar */
+        .navbar { background-color: white !important; border-bottom: 2px solid var(--pink-soft); }
+        .navbar-brand { color: var(--pink-dark) !important; letter-spacing: 2px; font-weight: bold; }
+        .nav-link:hover { color: var(--pink-medium) !important; }
+        .form-control:focus { border-color: var(--pink-medium); box-shadow: 0 0 0 0.2rem rgba(240, 98, 146, 0.25); }
+
+        /* Hero Section */
+        .hero-section { 
+            background: linear-gradient(135deg, #fff5f8 0%, #fce4ec 100%);
+            padding: 80px 0;
+            border-bottom: 1px solid var(--pink-soft);
+        }
+        .hero-img { max-width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .btn-pink { background-color: var(--pink-medium); color: white; border-radius: 25px; transition: 0.3s; padding: 12px 35px; border: none; }
+        .btn-pink:hover { background-color: var(--pink-dark); color: white; transform: scale(1.05); }
+
+        /* Kategori */
+        .category-card { 
+            position: relative; overflow: hidden; border-radius: 15px; height: 220px; border: none;
+            box-shadow: 0 4px 15px rgba(240, 98, 146, 0.1); transition: 0.3s;
+        }
+        .category-img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .category-overlay { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(173, 20, 87, 0.35); display: flex; align-items: center; justify-content: center;
+        }
+        .category-card:hover .category-img { transform: scale(1.1); }
+        .category-card:hover { transform: translateY(-5px); }
+        
+        /* Produk */
+        .product-card { 
+            border: none; box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-radius: 15px; 
+            transition: 0.3s; text-decoration: none; color: inherit; display: block; background: #fff;
+        }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 12px 24px rgba(240, 98, 146, 0.2); }
+        .product-img-wrapper { position: relative; }
+        .product-img { border-radius: 15px 15px 0 0; height: 260px; width: 100%; object-fit: cover; }
+        .heart-icon { position: absolute; top: 15px; right: 15px; color: var(--pink-medium); font-size: 1.3rem; background: rgba(255,255,255,0.8); border-radius: 50%; padding: 5px; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; }
+        
+        /* Footer */
+        footer { background-color: #fff5f8; border-top: 4px solid var(--pink-soft); padding: 60px 0 30px; }
+        .footer-link { color: #6c757d; text-decoration: none; transition: 0.2s; }
+        .footer-link:hover { color: var(--pink-medium); padding-left: 5px; }
+
+        /* Style Tambahan Untuk Tombol Chat Penjual Melayang */
+        .floating-chat-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 9999;
+            transition: all 0.3s ease;
+        }
+        .floating-chat-btn:hover {
+            background-color: #128c7e;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+   <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="index.html" style="color: var(--pink-dark);">LOOKS</a>
+        
+        <div class="flex-grow-1 mx-lg-5 d-none d-lg-block">
+            <input class="form-control rounded-pill border-pink-soft" type="search" placeholder="Cari pakaian impianmu...">
+        </div>
+
+        <div class="navbar-nav ms-auto gap-3 flex-row align-items-center">
+            <a class="nav-link d-flex align-items-center gap-2" href="wishlist.html">
+                <i class="far fa-heart" style="color: var(--pink-medium);"></i> Wishlist
+            </a>
+            <a class="nav-link d-flex align-items-center gap-2" href="keranjang.html">
+                <i class="fas fa-shopping-cart" style="color: var(--pink-medium);"></i> Keranjang
+            </a>
+            <a class="nav-link d-flex align-items-center gap-2" href="akun.html">
+                <i class="far fa-user" style="color: var(--pink-medium);"></i> Akun
+            </a>
+        </div>
+    </div>
+</nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0">
+                    <h6 class="text-uppercase mb-3 fw-bold" style="color: var(--pink-medium); letter-spacing: 3px;">NEW COLLECTION</h6>
+                    <h1 class="display-3 fw-bold mb-4">Tampil Stylish<br><span style="color: var(--pink-medium);">Setiap Hari</span></h1>
+                    <p class="lead mb-5 text-muted">Temukan Koleksi Terbaru Untuk Gaya Terbaik mu</p>
+                    <a href="#produk-baru" class="btn btn-pink btn-lg shadow">SHOP NOW</a>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="img/banner.jpg" alt="Banner LOOKS" class="hero-img"> </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="container py-5 mt-4">
+        <h3 class="text-center fw-bold mb-5">KATEGORI</h3>
+        <div class="row g-4">
+            <div class="col-6 col-md-3">
+                <a href="atasan.html" class="category-card d-block">
+                    <img src="img/atasan.jpg" class="category-img" alt="Atasan"> <div class="category-overlay"><h5 class="text-white fw-bold">Atasan</h5></div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="bawahan.html" class="category-card d-block">
+                    <img src="img/bawahan.jpg" class="category-img" alt="Bawahan"> <div class="category-overlay"><h5 class="text-white fw-bold">Bawahan</h5></div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="dress.html" class="category-card d-block">
+                    <img src="img/dress.jpg" class="category-img" alt="Dress"> <div class="category-overlay"><h5 class="text-white fw-bold">Dress</h5></div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="outerwear.html" class="category-card d-block">
+                    <img src="img/outerwear.jpg" class="category-img" alt="Outerwear"> <div class="category-overlay"><h5 class="text-white fw-bold">Outerwear</h5></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <h4 class="fw-bold mb-5 border-start border-4 border-pink-medium ps-3">PRODUK POPULER</h4>
+        <div class="row g-4">
+            <div class="col-6 col-lg-3">
+                <a href="detailproduk.html" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/kaosbasicoversize.jpg" class="product-img" alt="Kaos Basic Oversize">
+                        <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Kaos Basic Oversize</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 129.000</p>
+                    </div>
+                </a>
+            </div>
+             <div class="col-6 col-lg-3">
+                <a href="detailproduk.html" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/kemejalinenwhite.jpg" class="product-img" alt="Kemeja Linen"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Kemeja Linen White</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 189.000</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <a href="detailproduk.html" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/hoodieessential.jpg" class="product-img" alt="Hoodie Essential"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Hoodie Essential</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 249.000</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <a href="detailproduk.html" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/celanawideleg.jpg" class="product-img" alt="Celana Wide Leg"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Celana Wide Leg</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 199.000</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="produk-baru" class="container py-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-5">
+            <h4 class="fw-bold mb-0 border-start border-4 border-pink-medium ps-3">PRODUK TERBARU</h4>
+            
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-6 col-lg-3">
+                <a href="detailproduk.html" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/blouselean.jpeg" class="product-img" alt="Blouse Lean"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Blouse Lean</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 179.000</p>
+                    </div>
+                </a>
+            </div>
+           
+            <div class="col-6 col-lg-3">
+                <a href="detailproduk.html" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/rokplisket.jpg" class="product-img" alt="Rok Plisket"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Rok Plisket</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 149.000</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <a href="detailproduk.html" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/cardiganrajut.jpg" class="product-img" alt="Cardigan Rajut"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Cardigan Rajut</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 199.000</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <a href="detailproduk.html" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/jaketdenim.jpg" class="product-img" alt="Jaket Denim"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Jaket Denim</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 139.000</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+   <section class="container py-5 mt-5">
+    <div class="row g-3 justify-content-center">
+        <div class="col-md-3">
+            <div class="d-flex align-items-center p-3 rounded-3" style="background-color: var(--pink-soft); height: 100%; border: 1px solid #f8bbd0;">
+                <div class="me-3">
+                    <i class="fas fa-truck fa-2x" style="color: var(--pink-dark);"></i> 
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0" style="color: var(--pink-dark);">Gratis Ongkir</h6>
+                    <small class="text-muted d-block">Min. Belanja</small>
+                    <small class="fw-bold" style="color: var(--text-dark);">Rp 150.000</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="d-flex align-items-center p-3 rounded-3" style="background-color: var(--pink-soft); height: 100%; border: 1px solid #f8bbd0;">
+                <div class="me-3">
+                    <i class="fas fa-check-circle fa-2x" style="color: var(--pink-dark);"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0" style="color: var(--pink-dark);">100% Original</h6>
+                    <small class="text-muted d-block">Produk dijamin asli dan berkualitas</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="d-flex align-items-center p-3 rounded-3" style="background-color: var(--pink-soft); height: 100%; border: 1px solid #f8bbd0;">
+                <div class="me-3">
+                    <i class="fas fa-undo fa-2x" style="color: var(--pink-dark);"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0" style="color: var(--pink-dark);">Pengembalian</h6>
+                    <small class="text-muted d-block">Mudah & Gratis Hingga 7 hari</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="d-flex align-items-center p-3 rounded-3" style="background-color: var(--pink-soft); height: 100%; border: 1px solid #f8bbd0;">
+                <div class="me-3">
+                    <i class="fas fa-headset fa-2x" style="color: var(--pink-dark);"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0" style="color: var(--pink-dark);">Customer Care </h6>
+                    <small class="text-muted d-block">Senin - Minggu</small>
+                    <small class="text-muted d-block">09.00 - 21.00</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+   <footer class="py-5 mt-5 border-top" style="background-color: var(--pink-soft);">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-md-3">
+                    <h3 class="fw-bold mb-4" style="color: var(--pink-dark);">LOOKS</h3>
+                    <p class="text-muted small">
+                        Fashion modern untuk pria dan wanita dengan kualitas terbaik dan harga terjangkau.
+                    </p>
+                </div>
+
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-4">BELANJA</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="atasan.html" class="footer-link text-decoration-none" style="color: var(--text-dark);">Atasan</a></li>
+                        <li class="mb-2"><a href="bawahan.html" class="footer-link text-decoration-none" style="color: var(--text-dark);">Bawahan</a></li>
+                        <li class="mb-2"><a href="dress.html" class="footer-link text-decoration-none" style="color: var(--text-dark);">Dress</a></li>
+                        <li class="mb-2"><a href="outerwear.html" class="footer-link text-decoration-none" style="color: var(--text-dark);">Outerwear</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-4">INFORMASI</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="footer-link text-decoration-none" style="color: var(--text-dark);">Tentang Kami</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-4">BANTUAN</h6>
+                    <ul class="list-unstyled small">
+
+                        <li class="mb-2"> <a href="#" class="footer-link text-decoration-none" style="color: var(--text-dark);">Size Guide</a></li>
+                        <li class="mb-2"> <a href="#" class="footer-link text-decoration-none" style="color: var(--text-dark);">Lacak Pesanan</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <h6 class="fw-bold mb-4">IKUTI KAMI</h6>
+                    <div class="d-flex gap-4">
+                        <a href="#" class="text-decoration-none" style="color: var(--pink-dark); font-size: 2.5rem;">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-decoration-none" style="color: var(--pink-dark); font-size: 2.5rem;">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-decoration-none" style="color: var(--pink-dark); font-size: 2.5rem;">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-5 opacity-25" style="border-color: var(--pink-dark);">
+            <div class="text-center">
+                <p class="small text-muted mb-0">© 2026 LOOKS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOMBOL CHAT MELAYANG (FLOATING CHAT BUTTON) -->
+    <a href="https://wa.me/6283830923802?text=Halo%20Admin%20LOOKS,%20saya%20ingin%20bertanya%20mengenai%20produk%20di%20website." class="floating-chat-btn" target="_blank">
+        <i class="fab fa-whatsapp" style="font-size: 1.6rem;"></i> Chat Penjual
+    </a>
+
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+</body>
+</html>

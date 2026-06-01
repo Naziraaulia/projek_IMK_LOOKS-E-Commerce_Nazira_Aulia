@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOOKS - E-Commerce</title>
+    
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/all.css">
+    <link class="cdn" rel="stylesheet" href="css/all.min.css"> 
+    <link rel="stylesheet" href="fontawesome-free-7.2.0-web/css/all.min.css">
+    
+    <style>
+        :root {
+            --pink-soft: #fce4ec;
+            --pink-medium: #f06292;
+            --pink-dark: #ad1457;
+            --text-dark: #4a4a4a;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: var(--text-dark); background-color: #fff; }
+        
+        /* Navbar */
+        .navbar { background-color: white !important; border-bottom: 2px solid var(--pink-soft); }
+        .navbar-brand { color: var(--pink-dark) !important; letter-spacing: 2px; font-weight: bold; }
+        .nav-link:hover { color: var(--pink-medium) !important; }
+        .form-control:focus { border-color: var(--pink-medium); box-shadow: 0 0 0 0.2rem rgba(240, 98, 146, 0.25); }
+
+        /* Hero Section */
+        .hero-section { 
+            background: linear-gradient(135deg, #fff5f8 0%, #fce4ec 100%);
+            padding: 80px 0;
+            border-bottom: 1px solid var(--pink-soft);
+        }
+        .hero-img { max-width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .btn-pink { background-color: var(--pink-medium); color: white; border-radius: 25px; transition: 0.3s; padding: 12px 35px; border: none; }
+        .btn-pink:hover { background-color: var(--pink-dark); color: white; transform: scale(1.05); }
+
+        /* Kategori */
+        .category-card { 
+            position: relative; overflow: hidden; border-radius: 15px; height: 220px; border: none;
+            box-shadow: 0 4px 15px rgba(240, 98, 146, 0.1); transition: 0.3s;
+        }
+        .category-img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .category-overlay { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(173, 20, 87, 0.35); display: flex; align-items: center; justify-content: center;
+        }
+        .category-card:hover .category-img { transform: scale(1.1); }
+        .category-card:hover { transform: translateY(-5px); }
+        
+        /* Produk */
+        .product-card { 
+            border: none; box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-radius: 15px; 
+            transition: 0.3s; text-decoration: none; color: inherit; display: block; background: #fff;
+        }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 12px 24px rgba(240, 98, 146, 0.2); }
+        .product-img-wrapper { position: relative; }
+        .product-img { border-radius: 15px 15px 0 0; height: 260px; width: 100%; object-fit: cover; }
+        .heart-icon { position: absolute; top: 15px; right: 15px; color: var(--pink-medium); font-size: 1.3rem; background: rgba(255,255,255,0.8); border-radius: 50%; padding: 5px; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; }
+        
+        /* Footer */
+        footer { background-color: #fff5f8; border-top: 4px solid var(--pink-soft); padding: 60px 0 30px; }
+        .footer-link { color: #6c757d; text-decoration: none; transition: 0.2s; }
+        .footer-link:hover { color: var(--pink-medium); padding-left: 5px; }
+    </style>
+</head>
+<body>
+
+   <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="index.html" style="color: var(--pink-dark);">LOOKS</a>
+        
+        <div class="flex-grow-1 mx-lg-5 d-none d-lg-block">
+            <input class="form-control rounded-pill border-pink-soft" type="search" placeholder="Cari pakaian impianmu...">
+        </div>
+
+        <div class="navbar-nav ms-auto gap-3 flex-row align-items-center">
+            <a class="nav-link d-flex align-items-center gap-2" href="#">
+                <i class="far fa-heart" style="color: var(--pink-medium);"></i> Wishlist
+            </a>
+            <a class="nav-link d-flex align-items-center gap-2" href="#">
+                <i class="fas fa-shopping-cart" style="color: var(--pink-medium);"></i> Keranjang
+            </a>
+            <a class="nav-link d-flex align-items-center gap-2" href="#">
+                <i class="far fa-user" style="color: var(--pink-medium);"></i> Akun
+            </a>
+        </div>
+    </div>
+</nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0">
+                    <h6 class="text-uppercase mb-3 fw-bold" style="color: var(--pink-medium); letter-spacing: 3px;">NEW COLLECTION</h6>
+                    <h1 class="display-3 fw-bold mb-4">Tampil Stylish<br><span style="color: var(--pink-medium);">Setiap Hari</span></h1>
+                    <p class="lead mb-5 text-muted">Temukan Koleksi Terbaru Untuk Gaya Terbaik mu</p>
+                    <a href="#produk-baru" class="btn btn-pink btn-lg shadow">SHOP NOW</a>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="img/banner.jpg" alt="Banner LOOKS" class="hero-img"> </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="container py-5 mt-4">
+        <h3 class="text-center fw-bold mb-5">KATEGORI</h3>
+        <div class="row g-4">
+            <div class="col-6 col-md-3">
+                <a href="atasan.html" class="category-card d-block">
+                    <img src="img/atasan.jpg" class="category-img" alt="Atasan"> <div class="category-overlay"><h5 class="text-white fw-bold">Atasan</h5></div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="bawahan.html" class="category-card d-block">
+                    <img src="img/bawahan.jpg" class="category-img" alt="Bawahan"> <div class="category-overlay"><h5 class="text-white fw-bold">Bawahan</h5></div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="dress.html" class="category-card d-block">
+                    <img src="img/dress.jpg" class="category-img" alt="Dress"> <div class="category-overlay"><h5 class="text-white fw-bold">Dress</h5></div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="outerwear.html" class="category-card d-block">
+                    <img src="img/outerwear.jpg" class="category-img" alt="Outerwear"> <div class="category-overlay"><h5 class="text-white fw-bold">Outerwear</h5></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <header class="category-banner">
+        <div class="container">
+            <h2 class="fw-bold" style="color: var(--pink-dark);">KOLEKSI DRESS</h2>
+            <p class="text-muted">Tampil anggun dan mempesona dengan koleksi dress elegan kami.</p>
+        </div>
+    </header>
+
+   <section class="container py-5">
+        <div class="row g-4">
+            <div class="col-6 col-lg-3">
+                <a href="#" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/dress1.jpg" class="product-img" alt="Floral Mini Dress">
+                        <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Floral Summer Mini Dress</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 219.000</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <a href="#" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/dress2.jpg" class="product-img" alt="White Slit Maxi Dress"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">White Slit Maxi Dress</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 249.000</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <a href="#" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/dress3.jpg" class="product-img" alt="Black Floral Midi Dress"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Black Floral Midi Dress</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 235.000</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <a href="#" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/dress4.jpg" class="product-img" alt="Sage Green Linen Dress"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Sage Green Linen Dress</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 259.000</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="row g-4">
+            <div class="col-6 col-lg-3">
+                <a href="#" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/dress5.jpg" class="product-img" alt="Terracotta Satin Dress">
+                        <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Terracotta Satin Slip Dress</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 225.000</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <a href="#" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/dress6.jpg" class="product-img" alt="Silk Bodycon Dress White"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Silk Bodycon Dress White</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 269.000</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <a href="#" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/dress7.jpg" class="product-img" alt="Satin Cocktail Dress Black"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Satin Cocktail Dress Black</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 275.000</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <a href="#" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/dress8.jpg" class="product-img" alt="Knit Bodycon Dress Beige"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Knit Bodycon Dress Beige</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 199.000</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="row g-4">
+            <div class="col-6 col-lg-3">
+                <a href="#" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/dress9.jpg" class="product-img" alt="Polka Dot Vintage Dress">
+                        <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Polka Dot Vintage Dress</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 189.000</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <a href="#" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/dress10.jpg" class="product-img" alt="Square Neck Dress Black"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Square Neck Mini Dress</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 215.000</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <a href="#" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/dress11.jpg" class="product-img" alt="A-Line Teal Mini Dress"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">A-Line Teal Mini Dress</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 179.000</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <a href="#" class="product-card text-decoration-none">
+                    <div class="product-img-wrapper">
+                        <img src="img/dress12.jpg" class="product-img" alt="Elegant Off-Shoulder Dress"> <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="card-body p-3 text-center">
+                        <h6 class="text-dark mb-1">Elegant Off-Shoulder Dress</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-medium);">Rp 289.000</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-5 mt-5 border-top" style="background-color: var(--pink-soft);">
+        <div class="container text-center">
+            <h3 class="fw-bold mb-4" style="color: var(--pink-dark);">LOOKS</h3>
+            <div class="d-flex justify-content-center gap-4 mb-4">
+                <a href="#" style="color: var(--pink-dark); font-size: 2rem;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: var(--pink-dark); font-size: 2rem;"><i class="fab fa-facebook"></i></a>
+                <a href="#" style="color: var(--pink-dark); font-size: 2rem;"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="small text-muted mb-0">© 2026 LOOKS. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
